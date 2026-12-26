@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>outcomes-analyst — find and explain over- and under-performing posts</title>
+<style>
+  :root { color-scheme: light dark; --ink: #17202a; --muted: #5b6773; --line: #d9e0e6; --bg: #f7f9fb; --card: #ffffff; --accent: #0b6b5f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8eef3; --muted: #9aa8b4; --line: #2b3742; --bg: #10161c; --card: #161f27; --accent: #4fd1bd; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: 1.15rem; color: var(--muted); margin: 0 0 32px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 20px 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+  pre { overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 0.9rem; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  a { color: var(--accent); }
+  .foot { color: var(--muted); font-size: 0.92rem; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>outcomes-analyst</h1>
+  <p class="lede">Find the posts that beat their account's baseline, explain why with evidence, and flag the ones that quietly flopped — from one exported CSV.</p>
+
+  <section>
+    <h2>Quickstart</h2>
+    <pre><code>pip install git+https://github.com/Ravishankerchaturvedi/outcomes-analyst
+outcomes-analyst examples/creator-week.csv --top 1</code></pre>
+    <p>Real output, run on 2026-12-26 on the bundled synthetic export.</p>
+    <pre><code>outcomes-analyst  12 post(s), 1 account(s), metric=views
+over=1  typical=10  under=1  (over &gt;= 3.0x, under &lt; 0.6x median)
+
+OVER  v-11  11.23x  studio-notes  short-video  2026-11-13T19:45
+      - views are 11.23x the account median (1,175)
+      - engagement rate 13.67% is above the account median 7.11%
+      - caption asks a question; question posts average 1.87x median (n=3)
+      - caption has a direct call to action; CTA posts average 1.57x median (n=4)
+      - short caption (39 chars vs 61 account median)
+      - save rate 2.95% vs 0.78% account median
+
+UNDER v-12  0.32x  studio-notes  short-video  2026-11-14T02:10
+      - views are 0.32x the account median (1,175)
+      - engagement rate 2.63% is below the account median 7.11%
+      - caption has no question; question posts average 1.87x median (n=3)
+      - caption has no call to action; CTA posts average 1.57x median (n=4)
+      - long caption (151 chars vs 61 account median)
+      - save rate 0.26% vs 0.78% account median</code></pre>
+  </section>
+
+  <section>
+    <h2>How it decides</h2>
+    <p>Each post is divided by the median of its own account, falling back to the whole cohort when an account has fewer than three posts. A post at 3x or more is an over-performer; below 0.6x is an under-performer. Reasons compare engagement rate, save/comment/share rates, caption question, call to action, caption length, format and posting time only when those features have at least two posts and a clear contrast.</p>
+  </section>
+
+  <section>
+    <h2>Hermes Agent</h2>
+    <pre><code>hermes skills install https://raw.githubusercontent.com/Ravishankerchaturvedi/outcomes-analyst/main/skills/outcomes-analyst/SKILL.md</code></pre>
+    <p>Exit code <code>0</code> means the report was produced; <code>64</code> means invalid usage or unreadable input. Missing metrics are never invented.</p>
+  </section>
+
+  <section>
+    <h2>What it will not do</h2>
+    <p>It does not fetch analytics, call a model, follow links or verify that a CSV is complete. The analysis is a deterministic contrast table, not proof of cause. All bundled examples are synthetic.</p>
+  </section>
+
+  <p class="foot">MIT licensed. Read the code, the tests and the limits in <a href="https://github.com/Ravishankerchaturvedi/outcomes-analyst">the repository</a>.</p>
+</main>
+</body>
+</html>

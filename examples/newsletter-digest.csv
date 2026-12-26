@@ -1,0 +1,10 @@
+post_id,account,platform,posted_at,format,views,likes,comments,saves,shares,reach,follower_delta,caption
+n-01,weekly-notes,newsletter,2026-11-17T07:30,email,2200,74,6,18,9,2800,4,What changed in the industry this week and why it matters
+n-02,weekly-notes,newsletter,2026-11-24T07:30,email,1900,61,4,14,7,2450,3,Four small tools worth a look before the quarter ends
+n-03,weekly-notes,newsletter,2026-12-01T07:30,email,2400,88,9,22,11,3050,5,The quiet shift in audience behavior that nobody announced
+n-04,weekly-notes,newsletter,2026-12-08T07:30,email,2100,70,5,17,8,2700,4,A short roundup of the numbers that moved this month
+n-05,weekly-notes,newsletter,2026-12-05T16:00,post,1500,34,3,7,3,1800,1,A weekend note about the old workflow we retired last year
+n-06,weekly-notes,newsletter,2026-12-15T07:30,email,2050,68,5,16,8,2620,3,What to keep from the planning session and what to drop
+n-07,weekly-notes,newsletter,2026-12-22T07:30,email,2300,80,8,20,10,2950,5,Three questions readers asked this month answered briefly
+n-08,weekly-notes,newsletter,2026-12-24T18:30,email,360,5,0,1,0,480,-2,A long archive letter with every link from the year and a full list of every topic we covered since the first issue
+n-09,weekly-notes,newsletter,2026-12-19T07:30,email,8200,520,84,228,104,10400,61,Which story should we cover next? Reply with your pick.

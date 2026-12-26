@@ -1,0 +1,11 @@
+post_id,account,platform,posted_at,format,views,likes,comments,saves,shares,reach,follower_delta,caption
+l-01,launch-desk,feed,2026-12-01T10:00,image,800,36,2,4,2,1000,1,Meet the new workspace layout we use for every launch review
+l-02,launch-desk,feed,2026-12-02T10:30,video,950,52,4,7,3,1180,2,Three quick checks before a product page goes live
+l-03,launch-desk,feed,2026-12-03T11:00,carousel,1600,132,19,41,12,2100,14,5 launch blockers and how we clear each one
+l-04,launch-desk,feed,2026-12-04T12:00,image,1200,64,6,10,4,1480,3,The simple checklist we keep beside the release board
+l-05,launch-desk,feed,2026-12-05T22:15,image,700,20,1,2,1,870,0,A quiet note about the week the roadmap changed twice
+l-06,launch-desk,feed,2026-12-06T11:15,carousel,1100,58,5,9,3,1360,2,How the onboarding screen looks after the cleanup
+l-07,launch-desk,feed,2026-12-07T10:45,video,900,41,3,5,2,1120,1,What our release notes look like before an editor touches them
+l-08,launch-desk,feed,2026-12-08T13:00,image,1000,47,4,6,2,1230,1,The small wording swap that made the demo easier to follow
+l-09,launch-desk,feed,2026-12-09T11:30,carousel,8400,910,128,460,155,11200,88,How many steps does your launch review have? Save this checklist.
+l-10,launch-desk,feed,2026-12-10T01:30,text,300,6,0,0,0,410,-1,A detailed recap of every slide from the internal planning session with notes on each owner and the full timeline for the next two quarters
